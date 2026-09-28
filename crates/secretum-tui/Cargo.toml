@@ -1,0 +1,20 @@
+[package]
+name = "secretum-tui"
+description = "Terminal user interface for secretum"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ratatui = "0.30.2"
+ratatui-textarea = "0.9.2"
+secretum-core = { path = "../secretum-core" }
+zeroize = "1.9.0"
+
+[dev-dependencies]
+secretum-core = { path = "../secretum-core", features = ["insecure-test-mode"] }
+tempfile = "3.27.0"

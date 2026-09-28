@@ -1,0 +1,28 @@
+[package]
+name = "secretum"
+description = "An encrypted terminal diary: write without a password, read only with it"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["diary", "journal", "encryption", "tui", "privacy"]
+categories = ["command-line-utilities", "cryptography"]
+
+[lints]
+workspace = true
+
+[dependencies]
+clap = { version = "4.6.7", features = ["derive"] }
+directories = "6.0.0"
+rpassword = "7.5.4"
+secretum-core = { path = "../secretum-core" }
+secretum-tui = { path = "../secretum-tui" }
+serde = { version = "1.0.229", features = ["derive"] }
+toml = "1.1.6"
+zeroize = "1.9.0"
+
+[dev-dependencies]
+assert_cmd = "2.2.2"
+predicates = "3.1.4"
+tempfile = "3.27.0"
