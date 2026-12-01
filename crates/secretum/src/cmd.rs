@@ -377,8 +377,9 @@ pub fn read(ctx: &Ctx, when: &str, yes: bool) -> CliResult {
     print!("{}", out.as_str());
     if unverified {
         eprintln!(
-            "\n✱ Unverified entries were written without the password. Confirming them from the\n  \
-             editor (coming soon) will sign them; anything you did not write should be deleted."
+            "\n✱ Unverified entries were written without the password. Open the day in\n  \
+             `secretum` (Ctrl+T, Enter), select it with Tab and press o to sign it.\n  \
+             Anything you did not write should be deleted with x in that same view."
         );
     }
     Ok(if problems {
@@ -464,8 +465,8 @@ pub fn passwd(ctx: &Ctx) -> CliResult {
     eprintln!(
         "✓ Password changed. Your entries were not touched.\n\n\
          ⚠ Old copies of vault.json (backups, sync history) still open with the OLD password.\n  \
-         If you changed it because it leaked, rotating the key (`secretum rekey`, coming soon)\n  \
-         is the real fix."
+         If you changed it because it leaked, rotating the key (`secretum rekey`, not\n  \
+         implemented yet: https://github.com/alitalhq/secretum/issues/17) is the real fix."
     );
     Ok(ExitCode::SUCCESS)
 }
