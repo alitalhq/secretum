@@ -123,6 +123,23 @@ fn write_then_read_with_password() {
     );
 }
 
+/// `write` without a password leaves an unverified entry; `read` must then say
+/// how to actually sign it, rather than pointing at a feature that does not exist.
+#[test]
+fn read_explains_how_to_sign_unverified_entries() {
+    let env = Env::new();
+    env.init(&[]);
+    env.write("Unverified line.");
+
+    env.cmd(Some(PW))
+        .args(["read", "today", "--yes"])
+        .assert()
+        .success()
+        .stderr(predicate::str::contains("press o"))
+        .stderr(predicate::str::contains("deleted with x"))
+        .stderr(predicate::str::contains("coming soon").not());
+}
+
 #[test]
 fn wrong_password_exits_20() {
     let env = Env::new();
