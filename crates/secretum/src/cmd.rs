@@ -378,7 +378,8 @@ pub fn read(ctx: &Ctx, when: &str, yes: bool) -> CliResult {
     if unverified {
         eprintln!(
             "\n✱ Unverified entries were written without the password. Confirming them from the\n  \
-             editor (coming soon) will sign them; anything you did not write should be deleted."
+             editor, open the day (Ctrl+T, Enter), select the entry with Tab and press o. \
+             Delete anything you did not write with x in the same view."
         );
     }
     Ok(if problems {
